@@ -12,6 +12,8 @@ Config files are NOT in git; they are copied to the server by hand.
 
 ## Setup facts
 
+- Deploy only from the owner's private clone, where `origin` is the private repo and
+  `upstream` the public one. `scripts/server.env` and `local/` exist only there.
 - Server coordinates: `source scripts/server.env` gives `SERVER_SSH_TARGET` and
   `SERVER_YST_HOME` (untracked file; never write its values into tracked files).
 - Owner's private config lives in `local/config/` (git-ignored): `.env`, `config.yml`,
@@ -34,8 +36,8 @@ srv() { ssh -o BatchMode=yes "$SERVER_SSH_TARGET" "cd '$SERVER_YST_HOME/app' && 
 **Deploy the latest main** (after a PR is merged):
 
 ```bash
-git switch main && git pull --ff-only origin main
-gh run list --branch main --limit 1          # must show "completed success"
+git switch main && git pull --no-rebase --no-edit upstream main && git push origin main
+gh run list -R "$(git remote get-url upstream)" --branch main --limit 1   # must show "completed success"
 git push production main                     # returns after the hook rebuilt and restarted
 srv ps && srv logs --tail 30
 ```
@@ -85,7 +87,7 @@ srv ps && srv logs --tail 30
 
 | Mistake | Effect |
 |---|---|
-| Pushing a stale local `main` | deploys old code; always `git pull --ff-only` first |
+| Pushing a stale local `main` | deploys old code; always pull `upstream main` first |
 | `docker compose` on the server without the `YST_UID`/`YST_GID` export | container recreated as uid 1000 |
 | `restart` after editing `.env` | old env kept; use `up -d` |
 | Committing `local/` or `scripts/server.env` to the public repo | leaks private values; both are git-ignored |

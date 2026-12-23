@@ -16,7 +16,8 @@ service's dedicated Google account.
 - `scripts/server.env` with `SERVER_SSH_TARGET` and `SERVER_YST_HOME` (untracked; on a
   fresh Mac copy it from the owner's private repo).
 - SSH key access to the server (`ssh -o BatchMode=yes "$SERVER_SSH_TARGET" true` succeeds).
-- The CLI with browser support, outside the project venv, plus Chromium:
+- The CLI with browser support, outside the project venv, plus Chromium. Use the
+  `notebooklm-py` version pinned in `pyproject.toml` if it differs from this one:
 
 ```bash
 uv tool install "notebooklm-py[browser]==0.8.6"
