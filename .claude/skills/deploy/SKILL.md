@@ -37,7 +37,7 @@ srv() { ssh -o BatchMode=yes "$SERVER_SSH_TARGET" "cd '$SERVER_YST_HOME/app' && 
 
 ```bash
 git switch main && git pull --no-rebase --no-edit upstream main && git push origin main
-gh run list -R "$(git remote get-url upstream)" --branch main --limit 1   # must show "completed success"
+gh run list -R "$(git remote get-url upstream)" --workflow ci --branch main --limit 1   # must show "completed success"
 git push production main                     # returns after the hook rebuilt and restarted
 srv ps && srv logs --tail 30
 ```
