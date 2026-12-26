@@ -8,7 +8,7 @@ dependencies = [
     "httpx",
     "pyyaml",
     "tzdata",
-    "notebooklm-py==0.8.6",
+    "notebooklm-py==0.8.7",
 ]
 
 [project.scripts]
